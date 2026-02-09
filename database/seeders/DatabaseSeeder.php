@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Call SuperAdmin seeder FIRST
-        $this->call(SuperAdminSeeder::class);
+        $this->call(UsersSeeder::class);
 
         // Optional test user (you can keep or remove this)
         // \App\Models\User::factory()->create([

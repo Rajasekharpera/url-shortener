@@ -21,10 +21,12 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Short URL routes
-    Route::get('/short-urls', [ShortUrlController::class, 'index']);
-    Route::post('/short-urls', [ShortUrlController::class, 'store']);
-    Route::get('/s/{code}', [ShortUrlController::class, 'resolve']);
+    Route::middleware('auth')->group(function () {
+        Route::get('/short-urls', [ShortUrlController::class, 'index']);
+        Route::post('/short-urls', [ShortUrlController::class, 'store']);
+        Route::get('/s/{code}', [ShortUrlController::class, 'resolve']);
+    });
 });
 
 // MUST be last
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';

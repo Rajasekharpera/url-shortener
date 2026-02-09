@@ -4,8 +4,7 @@
             <th>ID</th>
             <th>Original URL</th>
             <th>Short URL</th>
-            <th>User</th>
-            <th>Company</th>
+            <th>Created On</th>
         </tr>
     </thead>
     <tbody>
@@ -14,16 +13,15 @@
                 <td>{{ $url->id }}</td>
                 <td>{{ $url->original_url }}</td>
                 <td>
-                    <a href="{{ url('/s/'.$url->short_code) }}" target="_blank">
-                        {{ url('/s/'.$url->short_code) }}
+                    <a href="{{ url('/s/' . $url->short_code) }}" target="_blank">
+                        {{ url('/s/' . $url->short_code) }}
                     </a>
                 </td>
-                <td>{{ $url->user->name ?? '-' }}</td>
-                <td>{{ $url->company->name ?? '-' }}</td>
+                <td>{{ optional($url->created_at)->format('Y-m-d H:i') }}</td>
             </tr>
         @empty
             <tr>
-                <td colspan="5">No URLs found</td>
+                <td colspan="4">No URLs found</td>
             </tr>
         @endforelse
     </tbody>

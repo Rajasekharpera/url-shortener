@@ -32,8 +32,8 @@ class ShortUrlController extends Controller
     {
         $user = Auth::user();
 
-        if (!in_array($user->role, ['Sales', 'Manager'])) {
-            abort(403);
+        if (!in_array($user->role, ['Sales', 'Manager'], true)) {
+            abort(403, 'You are not allowed to create short URLs.');
         }
 
         $request->validate([
@@ -53,6 +53,6 @@ class ShortUrlController extends Controller
     public function resolve($code)
     {
         $url = ShortUrl::where('short_code', $code)->firstOrFail();
-        return redirect($url->original_url);
+        return redirect()->away($url->original_url);
     }
 }

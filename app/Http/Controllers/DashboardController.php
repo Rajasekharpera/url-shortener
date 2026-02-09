@@ -15,14 +15,14 @@ class DashboardController extends Controller
 
         if ($user->isRole('SuperAdmin')) {
             return view('dashboard.superadmin', [
-                'companies' => Company::with('users')->get(),
-                'urls' => ShortUrl::all()
+                'companies' => Company::with(['users', 'shortUrls'])->get(),
+                'urls' => collect(), // SuperAdmin must NOT see all short urls
             ]);
         }
 
         if ($user->isRole('Admin')) {
             return view('dashboard.admin', [
-                'urls' => ShortUrl::where('company_id', $user->company_id)->get(),
+                'urls' => ShortUrl::where('company_id', '!=', $user->company_id)->get(),
                 'users' => User::where('company_id', $user->company_id)->get()
             ]);
         }
